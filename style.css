@@ -1,412 +1,451 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhanjyang Bistro — Cafe &amp; Local Menu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body id="top">
-  <!-- Outer Poster-Style Menu Frame -->
-  <div class="menu-sheet">
+/* =========================================================
+   BHANJYANG BISTRO — Himalayan Dusk & Terracotta Palette
+   Pure CSS Menu Poster (no JavaScript required)
+   ========================================================= */
 
-    <!-- Header & Established Seal -->
-    <header class="hero">
-      <div class="est-badge" aria-label="Established in 2019">
-        <span class="est-label">EST.</span>
-        <span class="est-year">2019</span>
-      </div>
+:root {
+  --pine-deep: #13251f;
+  --pine-mid: #1d362d;
+  --parchment: #f6efe4;
+  --parchment-card: #fffaf2;
+  --sand-border: #d9cbb7;
+  --terracotta: #b84a39;
+  --saffron: #d9942f;
+  --ink: #1e2421;
+  --muted: #58615b;
+  --shadow-soft: 0 18px 42px rgba(8, 18, 14, 0.34);
+  --shadow-card: 0 6px 18px rgba(26, 36, 31, 0.08);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
 
-      <p class="eyebrow">Himalayan Cafe &amp; Local Kitchen</p>
-      <h1 class="brand">Bhanjyang Bistro</h1>
-      <p class="tagline">
-        Warm plates, honest local flavors, and slow-brewed cups — crafted fresh every day.
-      </p>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-      <div class="delivery-banner">
-        <span>Home Delivery &amp; Takeaway</span>
-        <a href="tel:9761391753" class="delivery-link">&#9742; 9761391753</a>
-      </div>
-    </header>
+html {
+  scroll-behavior: smooth;
+}
 
-    <!-- Sticky Direct-Scroll Jump Buttons -->
-    <nav class="jump-nav" aria-label="Menu sections">
-      <a href="#mains" class="jump-btn">Local Mains</a>
-      <a href="#snacks" class="jump-btn">Snacks</a>
-      <a href="#desserts" class="jump-btn jump-btn--accent">Desserts</a>
-      <a href="#drinks" class="jump-btn jump-btn--accent">Drinks</a>
-      <a href="tel:9761391753" class="jump-btn jump-btn--call">Call Order</a>
-    </nav>
+body {
+  margin: 0;
+  padding: 28px 16px 48px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  /* Layered atmospheric color-graded backdrop */
+  background:
+    radial-gradient(circle at 12% 10%, rgba(217, 148, 47, 0.24), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(184, 74, 57, 0.22), transparent 42%),
+    linear-gradient(160deg, var(--pine-deep) 0%, #193129 52%, #0f1d18 100%);
+  min-height: 100vh;
+}
 
-    <main class="menu-content">
+/* Poster-Style Printed Menu Sheet */
+.menu-sheet {
+  max-width: 1040px;
+  margin: 0 auto;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 242, 0.96) 0%, var(--parchment) 100%);
+  border: 2px solid rgba(217, 148, 47, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
 
-      <!-- Section 1: Local Mains -->
-      <section id="mains" class="menu-section">
-        <div class="section-head">
-          <span class="section-num">01</span>
-          <div>
-            <h2>Local Signatures &amp; Mains</h2>
-            <p>Comforting Nepali favorites served hot from the kitchen</p>
-          </div>
-        </div>
+/* ---------- Header / Hero ---------- */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 48px 24px 36px;
+  color: var(--parchment);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(217, 148, 47, 0.28), transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(184, 74, 57, 0.35), transparent 50%),
+    linear-gradient(135deg, #162a23 0%, #223e34 55%, #3a231c 100%);
+  border-bottom: 4px solid var(--saffron);
+}
 
-        <div class="menu-grid">
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Momo_nepal.jpg?width=600"
-                alt="Plate of Nepali momo dumplings with sesame and chili sauces"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">Bestseller</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Steamed / Jhol Momo</h3>
-                <span class="price">Rs. 220</span>
-              </div>
-              <p>Hand-folded dumplings (veg or chicken) with roasted sesame &amp; red chili achar.</p>
-            </div>
-          </article>
+/* Circular Established Stamp */
+.est-badge {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px dashed rgba(246, 239, 228, 0.78);
+  background: rgba(184, 74, 57, 0.92);
+  color: #fffaf2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(8deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Thukpa.jpg?width=600"
-                alt="Bowl of hot Himalayan thukpa noodle soup"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Himalayan Thukpa</h3>
-                <span class="price">Rs. 240</span>
-              </div>
-              <p>Simmered ginger-garlic noodle soup loaded with mountain greens and herbs.</p>
-            </div>
-          </article>
+.est-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Dal_Bhat_(Traditional_Nepali_Lentil_Soup_and_Rice).jpg?width=600"
-                alt="Traditional Nepali Dal Bhat platter with rice, lentils, and curry"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">House Set</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Traditional Dal Bhat</h3>
-                <span class="price">Rs. 320</span>
-              </div>
-              <p>Steamed rice, spiced yellow lentil dal, seasonal tarkari, saag, and pickle.</p>
-            </div>
-          </article>
+.est-year {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Sekuwa_Set.jpg?width=600"
-                alt="Nepali wood-fired sekuwa set platter"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Wood-Fired Sekuwa Set</h3>
-                <span class="price">Rs. 360</span>
-              </div>
-              <p>Smoky spiced grilled skewers paired with beaten rice, salad, and tomato achar.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
 
-      <!-- Section 2: Snacks & Street Bites -->
-      <section id="snacks" class="menu-section">
-        <div class="section-head">
-          <span class="section-num">02</span>
-          <div>
-            <h2>Cafe Snacks &amp; Street Bites</h2>
-            <p>Quick plates built for sharing over afternoon tea</p>
-          </div>
-        </div>
+.brand {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
 
-        <div class="menu-grid">
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Chowmein.jpg?width=600"
-                alt="Stir-fried Nepali chowmein noodles with vegetables"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Street-Style Chowmein</h3>
-                <span class="price">Rs. 190</span>
-              </div>
-              <p>Wok-tossed noodles with crisp cabbage, carrots, soy glaze, and roasted chilies.</p>
-            </div>
-          </article>
+.tagline {
+  max-width: 540px;
+  margin: 12px auto 24px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(246, 239, 228, 0.88);
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Meat_Chatamari.jpg?width=600"
-                alt="Newari chatamari rice crepe topped with spiced meat and egg"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">Local</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Newari Chatamari</h3>
-                <span class="price">Rs. 230</span>
-              </div>
-              <p>Thin crispy rice-flour crepe topped with spiced mince, herbs, and egg.</p>
-            </div>
-          </article>
+.delivery-banner {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(246, 239, 228, 0.12);
+  border: 1px solid rgba(217, 148, 47, 0.55);
+  font-size: 0.88rem;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Sel_Roti_Nepal.jpg?width=600"
-                alt="Golden ring-shaped Nepali sel roti"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Golden Sel Roti (2 pcs)</h3>
-                <span class="price">Rs. 120</span>
-              </div>
-              <p>Traditional crispy-sweet rice rings lightly scented with cardamom and ghee.</p>
-            </div>
-          </article>
+.delivery-link {
+  color: #ffe3b0;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Samosachutney.jpg?width=600"
-                alt="Crispy golden samosas served with chutney"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Spiced Samosa Duo</h3>
-                <span class="price">Rs. 100</span>
-              </div>
-              <p>Flaky pastry stuffed with cumin potatoes and peas, served with mint chutney.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+.delivery-link:hover {
+  text-decoration: underline;
+}
 
-      <!-- Section 3: Desserts -->
-      <section id="desserts" class="menu-section">
-        <div class="section-head">
-          <span class="section-num">03</span>
-          <div>
-            <h2>Desserts &amp; Sweet Plates</h2>
-            <p>Heritage Valley sweets alongside cozy bakery treats</p>
-          </div>
-        </div>
+/* ---------- Sticky Direct-Scroll Navigation ---------- */
+.jump-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: rgba(246, 239, 228, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--sand-border);
+}
 
-        <div class="menu-grid">
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Juju_Dhau.jpg?width=600"
-                alt="Traditional Bhaktapur Juju Dhau yogurt in a clay bowl"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">Special</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Bhaktapur Juju Dhau</h3>
-                <span class="price">Rs. 150</span>
-              </div>
-              <p>Rich, velvety "king curd" traditionally set in earthy clay pots.</p>
-            </div>
-          </article>
+.jump-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--pine-deep);
+  background: #fffaf2;
+  border: 1px solid var(--sand-border);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Yomari_1.jpg?width=600"
-                alt="Steamed Newari yomari sweet rice dumplings"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">Seasonal</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Sweet Yomari (2 pcs)</h3>
-                <span class="price">Rs. 160</span>
-              </div>
-              <p>Soft steamed rice dumplings filled with warm chaku molasses and khuwa.</p>
-            </div>
-          </article>
+.jump-btn:hover {
+  transform: translateY(-2px);
+  background: var(--pine-mid);
+  color: var(--parchment);
+  border-color: var(--pine-mid);
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_Jamun.jpg?width=600"
-                alt="Warm gulab jamun soaked in golden syrup"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Warm Gulab Jamun</h3>
-                <span class="price">Rs. 130</span>
-              </div>
-              <p>Milk-solid dumplings soaked in fragrant rosewater and green cardamom syrup.</p>
-            </div>
-          </article>
+/* Special accent buttons for Desserts & Drinks */
+.jump-btn--accent {
+  background: rgba(217, 148, 47, 0.16);
+  border-color: rgba(217, 148, 47, 0.55);
+  color: #6b3f06;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Brownie_(1).jpg?width=600"
-                alt="Rich square chocolate fudge brownie"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Dark Fudge Brownie</h3>
-                <span class="price">Rs. 180</span>
-              </div>
-              <p>Crisp-edged, gooey cocoa square — best paired with our spiced chiya or latte.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+.jump-btn--accent:hover {
+  background: var(--saffron);
+  color: #16120c;
+  border-color: var(--saffron);
+}
 
-      <!-- Section 4: Drinks -->
-      <section id="drinks" class="menu-section">
-        <div class="section-head">
-          <span class="section-num">04</span>
-          <div>
-            <h2>Drinks &amp; Slow Brews</h2>
-            <p>Steaming spice teas, chilled lassi, and cafe espresso</p>
-          </div>
-        </div>
+.jump-btn--call {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fffaf2;
+}
 
-        <div class="menu-grid">
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Chai.JPG?width=600"
-                alt="Hot cup of spiced masala chiya tea"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="pill">Signature</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Bhanjyang Masala Chiya</h3>
-                <span class="price">Rs. 80</span>
-              </div>
-              <p>Creamy milk tea simmered with crushed ginger, cinnamon, clove, and cardamom.</p>
-            </div>
-          </article>
+.jump-btn--call:hover {
+  background: #963829;
+  border-color: #963829;
+  color: #fffaf2;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Mango_Lassi_.jpg?width=600"
-                alt="Chilled glass of creamy mango lassi"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Creamy Mango Lassi</h3>
-                <span class="price">Rs. 170</span>
-              </div>
-              <p>Chilled local yogurt blended smooth with ripe mango pulp and a pinch of spice.</p>
-            </div>
-          </article>
+/* ---------- Menu Content & Sections ---------- */
+.menu-content {
+  padding: 20px 28px 40px;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Iced_latte.jpg?width=600"
-                alt="Glass of iced coffee latte"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Iced Himalayan Latte</h3>
-                <span class="price">Rs. 210</span>
-              </div>
-              <p>Double-shot highland roast poured over cold milk and crystal ice.</p>
-            </div>
-          </article>
+.menu-section {
+  scroll-margin-top: 78px; /* prevents sticky nav from covering titles */
+  padding-top: 32px;
+}
 
-          <article class="card">
-            <div class="card-media">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Mint_lemonade.jpg?width=600"
-                alt="Refreshing glass of fresh mint lemonade"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>Fresh Mint Lemonade</h3>
-                <span class="price">Rs. 140</span>
-              </div>
-              <p>Crushed garden mint, fresh lime juice, lightly sweetened chilled soda.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--sand-border);
+}
 
-    </main>
+.section-num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--terracotta);
+}
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-brand">
-        <strong>Bhanjyang Bistro</strong> &bull; <span>EST. 2019</span>
-      </div>
-      <p class="footer-delivery">
-        Order for fast local delivery:
-        <a href="tel:9761391753">9761391753</a>
-      </p>
-      <p class="footer-hours">Open Daily &middot; 7:00 AM &ndash; 9:30 PM</p>
-      <a href="#top" class="back-top">&uarr; Back to top</a>
-    </footer>
+.section-head h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  color: var(--pine-deep);
+}
 
-  </div>
-</body>
-</html>
+.section-head p {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ---------- Responsive Food Grid ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--parchment-card);
+  border: 1px solid var(--sand-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(19, 37, 31, 0.14);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e5d8c5;
+}
+
+/* Unified warm editorial color grading on all food images */
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.06) saturate(1.1) sepia(0.08);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.card:hover .card-media img {
+  transform: scale(1.05);
+  filter: contrast(1.08) saturate(1.16) sepia(0.03);
+}
+
+/* Subtle warm vignette tint so photos blend with the menu card */
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(19, 37, 31, 0.28) 0%,
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--pine-deep);
+  color: #ffe3b0;
+  border: 1px solid rgba(217, 148, 47, 0.6);
+}
+
+.card-body {
+  padding: 14px 15px 16px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.04rem;
+  color: var(--pine-deep);
+  line-height: 1.25;
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.card-body p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 28px 20px 32px;
+  color: var(--parchment);
+  background: linear-gradient(135deg, var(--pine-deep) 0%, #1d362d 100%);
+  border-top: 3px solid var(--saffron);
+}
+
+.footer-brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.footer-brand span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--saffron);
+}
+
+.footer-delivery {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+}
+
+.footer-delivery a {
+  color: #ffe3b0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-delivery a:hover {
+  text-decoration: underline;
+}
+
+.footer-hours {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: rgba(246, 239, 228, 0.72);
+}
+
+.back-top {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--parchment);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 239, 228, 0.35);
+}
+
+.back-top:hover {
+  background: rgba(246, 239, 228, 0.14);
+}
+
+/* ---------- Mobile Adjustments ---------- */
+@media (max-width: 640px) {
+  body {
+    padding: 12px 10px 28px;
+  }
+
+  .hero {
+    padding: 36px 18px 28px;
+  }
+
+  .est-badge {
+    position: static;
+    margin: 0 auto 14px;
+    transform: rotate(-4deg);
+    width: 66px;
+    height: 66px;
+  }
+
+  .menu-content {
+    padding: 12px 16px 32px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
