@@ -1,0 +1,397 @@
+/* =========================================================
+   BHANJYANG BISTRO — Single-Column Scrolling Menu
+   Himalayan Dusk & Terracotta Color Grading (Pure CSS)
+   ========================================================= */
+
+:root {
+  --pine-deep: #13251f;
+  --pine-mid: #1d362d;
+  --parchment: #f6efe4;
+  --parchment-card: #fffaf2;
+  --sand-border: #d9cbb7;
+  --terracotta: #b84a39;
+  --saffron: #d9942f;
+  --ink: #1e2421;
+  --muted: #58615b;
+  --shadow-soft: 0 18px 42px rgba(8, 18, 14, 0.36);
+  --shadow-card: 0 8px 22px rgba(19, 37, 31, 0.09);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px 44px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(217, 148, 47, 0.25), transparent 42%),
+    radial-gradient(circle at 85% 84%, rgba(184, 74, 57, 0.24), transparent 44%),
+    linear-gradient(160deg, var(--pine-deep) 0%, #193129 52%, #0f1d18 100%);
+  min-height: 100vh;
+}
+
+/* Centered vertical menu column (great for both mobile & desktop) */
+.menu-shell {
+  max-width: 620px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(255, 250, 242, 0.98) 0%, var(--parchment) 100%);
+  border: 2px solid rgba(217, 148, 47, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* ---------- Header / Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 44px 22px 32px;
+  color: var(--parchment);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(217, 148, 47, 0.28), transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(184, 74, 57, 0.36), transparent 50%),
+    linear-gradient(135deg, #162a23 0%, #223e34 56%, #3a231c 100%);
+  border-bottom: 4px solid var(--saffron);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+.brand {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.1rem, 7vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.tagline {
+  max-width: 440px;
+  margin: 12px auto 22px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(246, 239, 228, 0.88);
+}
+
+.delivery-banner {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(246, 239, 228, 0.12);
+  border: 1px solid rgba(217, 148, 47, 0.55);
+  font-size: 0.86rem;
+}
+
+.delivery-link {
+  color: #ffe3b0;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.delivery-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sticky Direct-Scroll Navigation ---------- */
+.jump-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: rgba(246, 239, 228, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--sand-border);
+  scrollbar-width: none;
+}
+
+.jump-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.jump-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--pine-deep);
+  background: #fffaf2;
+  border: 1px solid var(--sand-border);
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.jump-btn:hover {
+  transform: translateY(-1px);
+  background: var(--pine-mid);
+  color: var(--parchment);
+  border-color: var(--pine-mid);
+}
+
+.jump-btn--accent {
+  background: rgba(217, 148, 47, 0.17);
+  border-color: rgba(217, 148, 47, 0.55);
+  color: #6b3f06;
+}
+
+.jump-btn--accent:hover {
+  background: var(--saffron);
+  color: #16120c;
+  border-color: var(--saffron);
+}
+
+.jump-btn--call {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fffaf2;
+}
+
+.jump-btn--call:hover {
+  background: #963829;
+  border-color: #963829;
+  color: #fffaf2;
+}
+
+/* ---------- Menu Sections ---------- */
+.menu-content {
+  padding: 12px 18px 36px;
+}
+
+.menu-section {
+  scroll-margin-top: 72px;
+  padding-top: 28px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--sand-border);
+}
+
+.section-num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--terracotta);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.3rem, 4.2vw, 1.65rem);
+  color: var(--pine-deep);
+}
+
+.section-head p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- STRICT ONE-ITEM-PER-LINE SCROLL LIST ---------- */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  width: 100%;
+  background: var(--parchment-card);
+  border: 1px solid var(--sand-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(19, 37, 31, 0.14);
+}
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e5d8c5;
+}
+
+/* Warm unified color grading across all food photography */
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.06) saturate(1.1) sepia(0.06);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.card:hover .card-media img {
+  transform: scale(1.03);
+  filter: contrast(1.08) saturate(1.15) sepia(0.02);
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(19, 37, 31, 0.26) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--pine-deep);
+  color: #ffe3b0;
+  border: 1px solid rgba(217, 148, 47, 0.65);
+}
+
+.card-body {
+  padding: 16px 18px 18px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--pine-deep);
+  line-height: 1.25;
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 28px 20px 32px;
+  color: var(--parchment);
+  background: linear-gradient(135deg, var(--pine-deep) 0%, #1d362d 100%);
+  border-top: 3px solid var(--saffron);
+}
+
+.footer-brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.footer-delivery {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.footer-delivery a {
+  color: #ffe3b0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-delivery a:hover {
+  text-decoration: underline;
+}
+
+.footer-hours {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  color: rgba(246, 239, 228, 0.72);
+}
+
+.back-top {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--parchment);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 239, 228, 0.35);
+}
+
+.back-top:hover {
+  background: rgba(246, 239, 228, 0.14);
+}
+
+/* ---------- Small Mobile Polish ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+  }
+
+  .menu-shell {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .menu-content {
+    padding: 8px 14px 32px;
+  }
+
+  .card-media {
+    aspect-ratio: 4 / 3;
+  }
+}
