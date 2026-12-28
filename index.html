@@ -1,214 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhanjyang Bistro | Restaurant Menu</title>
+    <meta name="description" content="Explore the everyday cafe favourites at Bhanjyang Bistro.">
+    <title>Bhanjyang Bistro | Menu</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <div class="logo">BHANJYANG BISTRO<span>.</span></div>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#menu">Our Menu</a>
+    <header class="site-header">
+        <a class="brand" href="#menu">BHANJYANG <span>BISTRO</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#menu">Menu</a>
             <a href="#drinks">Drinks</a>
             <a href="#delivery">Delivery</a>
         </nav>
     </header>
 
-    <!-- Welcome Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="subtitle">GOOD FOOD, GOOD MOOD</p>
+    <main>
+        <section class="menu-intro" id="menu">
+            <p class="eyebrow">FRESHLY PREPARED • MADE WITH CARE</p>
+            <h1>Good food, <span>good company.</span></h1>
+            <p class="intro-copy">Your neighbourhood stop for momo, noodles, snacks and refreshing drinks.</p>
+        </section>
 
-            <h1>A Taste Worth<br><span>Remembering.</span></h1>
+        <section class="menu-section" aria-labelledby="momo-heading">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">NEPALI FAVOURITES</p>
+                    <h2 id="momo-heading">Momo &amp; More</h2>
+                </div>
+                <span class="section-note">Steamed fresh, served hot</span>
+            </div>
 
-            <p>
-                Fresh ingredients, delicious flavours and
-                a wonderful dining experience.
-            </p>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="https://dpmuf69hx41zt.cloudfront.net/uploads/yala-restaurant/Yala_Restaurant_Chicken_Momo_5570cef324.jpeg" alt="Steamed chicken momos served with red tomato achar" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Chicken Momo</h3><strong>Rs. 160</strong></div>
+                        <p>Steamed dumplings with juicy chicken filling and homemade achar.</p>
+                    </div>
+                </article>
 
-            <a href="#menu" class="btn">Explore Our Menu</a>
-        </div>
-    </section>
+                <article class="menu-card">
+                    <img src="https://media.mountainrocktreks.com/uploads/media/blog/local-foods-and-resturants-nepal/thukpa.jpg" alt="Hot bowl of Nepali thukpa noodle soup" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Chicken Thukpa</h3><strong>Rs. 180</strong></div>
+                        <p>A comforting bowl of noodles, vegetables and warm broth.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-    <!-- Food Menu -->
-    <section class="menu-section" id="menu">
-
-        <div class="section-heading">
-            <p>EXPLORE OUR FOOD</p>
-            <h2>Our Special Menu</h2>
-        </div>
-
-        <h3 class="category">🍽️ Main Course</h3>
-
-        <div class="food-grid">
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=75"
-                     alt="Chicken Burger" fetchpriority="high">
-                <div class="food-info">
-                    <h3>Chicken Burger</h3>
-                    <p>Juicy chicken with fresh vegetables and cheese.</p>
-                    <strong>Rs. 350</strong>
+        <section class="menu-section" aria-labelledby="noodles-heading">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">QUICK &amp; FILLING</p>
+                    <h2 id="noodles-heading">Noodles &amp; Snacks</h2>
                 </div>
             </div>
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1579888944880-d98341245702?w=500&auto=format&fit=crop&q=75"
-                     alt="Pizza" loading="lazy">
-                <div class="food-info">
-                    <h3>Cheese Pizza</h3>
-                    <p>Delicious pizza topped with melted cheese.</p>
-                    <strong>Rs. 550</strong>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="https://storage.pathaofood.live/food/3b07ecfa-8b89-42bd-a16b-91b026deb407-1741770683.webp?ts=1741770686" alt="Chicken chowmein with vegetables on a black plate" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Chicken Chowmein</h3><strong>Rs. 180</strong></div>
+                        <p>Stir-fried noodles tossed with chicken and crunchy vegetables.</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="https://dhukkasekuwa.com.np/media/dhukkasekuwa/imagecontents/l86302_4dc3Xvt.jpg" alt="Nepali sekuwa grilled over glowing charcoal" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Chicken Sekuwa</h3><strong>Rs. 250</strong></div>
+                        <p>Smoky, spice-marinated chicken grilled until tender.</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="https://www.albeiruti.com/ContentFiles/1625Image.jpg" alt="Golden crispy French fries in a serving bowl" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>French Fries</h3><strong>Rs. 120</strong></div>
+                        <p>Golden potato fries, lightly seasoned and served hot.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="menu-section drinks-section" id="drinks" aria-labelledby="drinks-heading">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">SIP SOMETHING NICE</p>
+                    <h2 id="drinks-heading">Tea &amp; Drinks</h2>
                 </div>
             </div>
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&auto=format&fit=crop&q=75"
-                     alt="Chicken Curry" loading="lazy">
-                <div class="food-info">
-                    <h3>Chicken Curry</h3>
-                    <p>Traditional chicken curry with rich spices.</p>
-                    <strong>Rs. 400</strong>
-                </div>
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <img src="https://nepalteaexchange.com.np/cdn/shop/articles/masala-tea-8020912_1280.jpg?crop=center&height=1024&v=1731659902&width=1024" alt="Glass of Nepali masala milk tea with spices" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Masala Milk Tea</h3><strong>Rs. 40</strong></div>
+                        <p>Classic milk tea brewed with warming spices.</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="https://theroyaludupi.com.au/uploads/images/1782345069132-57cd8c1ee0b8-mango-lassi.png" alt="Chilled mango lassi in a glass" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Mango Lassi</h3><strong>Rs. 150</strong></div>
+                        <p>A cool, creamy yoghurt drink blended with mango.</p>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <img src="https://lessaveursdematante.com/cdn/shop/files/f7b9f6f9-1837-49e6-9333-08b92508031a.jpg?v=1752170822" alt="Chocolate milkshake topped with whipped cream" loading="lazy">
+                    <div class="card-details">
+                        <div class="item-line"><h3>Chocolate Milkshake</h3><strong>Rs. 180</strong></div>
+                        <p>A chilled, rich and creamy chocolate shake.</p>
+                    </div>
+                </article>
             </div>
+        </section>
 
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&auto=format&fit=crop&q=75"
-                     alt="Chowmein" loading="lazy">
-                <div class="food-info">
-                    <h3>Chicken Chowmein</h3>
-                    <p>Stir-fried noodles with chicken and vegetables.</p>
-                    <strong>Rs. 220</strong>
-                </div>
-            </div>
+        <section class="delivery" id="delivery">
+            <p class="eyebrow">CRAVING SOMETHING?</p>
+            <h2>Order for takeaway or delivery.</h2>
+            <p>Give us a call and we'll help with your order.</p>
+            <a href="tel:9761391753" class="call-button">Call 9761391753</a>
+        </section>
+    </main>
 
-        </div>
-
-        <h3 class="category">🍟 Snacks & Starters</h3>
-
-        <div class="food-grid">
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop&q=75"
-                     alt="French Fries" loading="lazy">
-                <div class="food-info">
-                    <h3>French Fries</h3>
-                    <p>Crispy golden potato fries with seasoning.</p>
-                    <strong>Rs. 150</strong>
-                </div>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&auto=format&fit=crop&q=75"
-                     alt="Grilled Chicken" loading="lazy">
-                <div class="food-info">
-                    <h3>Grilled Chicken</h3>
-                    <p>Tender grilled chicken with delicious spices.</p>
-                    <strong>Rs. 450</strong>
-                </div>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&auto=format&fit=crop&q=75"
-                     alt="Fresh Salad" loading="lazy">
-                <div class="food-info">
-                    <h3>Fresh Garden Salad</h3>
-                    <p>A refreshing mix of fresh vegetables.</p>
-                    <strong>Rs. 180</strong>
-                </div>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&auto=format&fit=crop&q=75"
-                     alt="Ice Cream" loading="lazy">
-                <div class="food-info">
-                    <h3>Vanilla Ice Cream</h3>
-                    <p>Classic creamy vanilla ice cream.</p>
-                    <strong>Rs. 120</strong>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Drinks Section -->
-    <section class="drinks-section" id="drinks">
-
-        <div class="section-heading">
-            <p>REFRESH YOURSELF</p>
-            <h2>Our Drinks</h2>
-        </div>
-
-        <div class="drink-grid">
-
-            <div class="drink-card">
-                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=400&auto=format&fit=crop&q=75"
-                     alt="Lemonade" loading="lazy">
-                <h3>Fresh Lemonade</h3>
-                <strong>Rs. 100</strong>
-            </div>
-
-            <div class="drink-card">
-                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format&fit=crop&q=75"
-                     alt="Iced Coffee" loading="lazy">
-                <h3>Iced Coffee</h3>
-                <strong>Rs. 180</strong>
-            </div>
-
-            <div class="drink-card">
-                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&auto=format&fit=crop&q=75"
-                     alt="Chocolate Milkshake" loading="lazy">
-                <h3>Chocolate Milkshake</h3>
-                <strong>Rs. 200</strong>
-            </div>
-
-            <div class="drink-card">
-                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&auto=format&fit=crop&q=75"
-                     alt="Fruit Juice" loading="lazy">
-                <h3>Fresh Fruit Juice</h3>
-                <strong>Rs. 150</strong>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Delivery Section -->
-    <section class="delivery" id="delivery">
-
-        <p class="subtitle">ENJOY OUR FOOD AT HOME</p>
-
-        <h2>Hungry? We've Got You!</h2>
-
-        <p>
-            Enjoy your favourite dishes from the comfort
-            of your home.
-        </p>
-
-        <a href="tel:9761391753" class="delivery-btn">
-            ☎ Call for Delivery: 9761391753
-        </a>
-
-    </section>
-
-    <!-- Footer -->
     <footer>
-
-        <h2>BHANJYANG BISTRO.</h2>
-
-        <p>A Cozy Place for Good Food & Great Memories.</p>
-
-        <p class="copyright">
-            © 2026 Bhanjyang Bistro. All Rights Reserved.
-        </p>
-
+        <a class="footer-brand" href="#menu">BHANJYANG BISTRO</a>
+        <p>Good food. Easy moments.</p>
+        <small>© 2026 Bhanjyang Bistro</small>
     </footer>
 
 </body>
