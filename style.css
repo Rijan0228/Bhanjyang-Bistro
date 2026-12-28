@@ -1,6 +1,6 @@
 /* =========================================================
-   BHANJYANG BISTRO — Himalayan Dusk & Terracotta Palette
-   Pure CSS Menu Poster (no JavaScript required)
+   BHANJYANG BISTRO — Single-Column Scrolling Menu
+   Himalayan Dusk & Terracotta Color Grading (Pure CSS)
    ========================================================= */
 
 :root {
@@ -13,10 +13,10 @@
   --saffron: #d9942f;
   --ink: #1e2421;
   --muted: #58615b;
-  --shadow-soft: 0 18px 42px rgba(8, 18, 14, 0.34);
-  --shadow-card: 0 6px 18px rgba(26, 36, 31, 0.08);
+  --shadow-soft: 0 18px 42px rgba(8, 18, 14, 0.36);
+  --shadow-card: 0 8px 22px rgba(19, 37, 31, 0.09);
   --radius-lg: 22px;
-  --radius-md: 14px;
+  --radius-md: 16px;
 }
 
 *,
@@ -31,23 +31,21 @@ html {
 
 body {
   margin: 0;
-  padding: 28px 16px 48px;
+  padding: 20px 12px 44px;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
-  /* Layered atmospheric color-graded backdrop */
   background:
-    radial-gradient(circle at 12% 10%, rgba(217, 148, 47, 0.24), transparent 40%),
-    radial-gradient(circle at 88% 82%, rgba(184, 74, 57, 0.22), transparent 42%),
+    radial-gradient(circle at 15% 10%, rgba(217, 148, 47, 0.25), transparent 42%),
+    radial-gradient(circle at 85% 84%, rgba(184, 74, 57, 0.24), transparent 44%),
     linear-gradient(160deg, var(--pine-deep) 0%, #193129 52%, #0f1d18 100%);
   min-height: 100vh;
 }
 
-/* Poster-Style Printed Menu Sheet */
-.menu-sheet {
-  max-width: 1040px;
+/* Centered vertical menu column (great for both mobile & desktop) */
+.menu-shell {
+  max-width: 620px;
   margin: 0 auto;
-  background:
-    linear-gradient(180deg, rgba(255, 250, 242, 0.96) 0%, var(--parchment) 100%);
+  background: linear-gradient(180deg, rgba(255, 250, 242, 0.98) 0%, var(--parchment) 100%);
   border: 2px solid rgba(217, 148, 47, 0.45);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
@@ -56,54 +54,21 @@ body {
 
 /* ---------- Header / Hero ---------- */
 .hero {
-  position: relative;
   text-align: center;
-  padding: 48px 24px 36px;
+  padding: 44px 22px 32px;
   color: var(--parchment);
   background:
-    radial-gradient(circle at 80% 20%, rgba(217, 148, 47, 0.28), transparent 45%),
-    radial-gradient(circle at 18% 85%, rgba(184, 74, 57, 0.35), transparent 50%),
-    linear-gradient(135deg, #162a23 0%, #223e34 55%, #3a231c 100%);
+    radial-gradient(circle at 82% 18%, rgba(217, 148, 47, 0.28), transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(184, 74, 57, 0.36), transparent 50%),
+    linear-gradient(135deg, #162a23 0%, #223e34 56%, #3a231c 100%);
   border-bottom: 4px solid var(--saffron);
-}
-
-/* Circular Established Stamp */
-.est-badge {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  border: 2px dashed rgba(246, 239, 228, 0.78);
-  background: rgba(184, 74, 57, 0.92);
-  color: #fffaf2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(8deg);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-}
-
-.est-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.est-year {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1;
 }
 
 .eyebrow {
   margin: 0 0 10px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--saffron);
 }
@@ -111,16 +76,16 @@ body {
 .brand {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-size: clamp(2.1rem, 7vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.08;
 }
 
 .tagline {
-  max-width: 540px;
-  margin: 12px auto 24px;
-  font-size: 0.98rem;
+  max-width: 440px;
+  margin: 12px auto 22px;
+  font-size: 0.94rem;
   line-height: 1.55;
   color: rgba(246, 239, 228, 0.88);
 }
@@ -130,12 +95,12 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 14px;
-  padding: 10px 20px;
+  gap: 8px 12px;
+  padding: 9px 18px;
   border-radius: 999px;
   background: rgba(246, 239, 228, 0.12);
   border: 1px solid rgba(217, 148, 47, 0.55);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .delivery-link {
@@ -155,39 +120,45 @@ body {
   top: 0;
   z-index: 20;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 16px;
-  background: rgba(246, 239, 228, 0.94);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: rgba(246, 239, 228, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--sand-border);
+  scrollbar-width: none;
+}
+
+.jump-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .jump-btn {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  padding: 9px 18px;
+  padding: 8px 15px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--pine-deep);
   background: #fffaf2;
   border: 1px solid var(--sand-border);
-  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .jump-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: var(--pine-mid);
   color: var(--parchment);
   border-color: var(--pine-mid);
 }
 
-/* Special accent buttons for Desserts & Drinks */
 .jump-btn--accent {
-  background: rgba(217, 148, 47, 0.16);
+  background: rgba(217, 148, 47, 0.17);
   border-color: rgba(217, 148, 47, 0.55);
   color: #6b3f06;
 }
@@ -210,28 +181,28 @@ body {
   color: #fffaf2;
 }
 
-/* ---------- Menu Content & Sections ---------- */
+/* ---------- Menu Sections ---------- */
 .menu-content {
-  padding: 20px 28px 40px;
+  padding: 12px 18px 36px;
 }
 
 .menu-section {
-  scroll-margin-top: 78px; /* prevents sticky nav from covering titles */
-  padding-top: 32px;
+  scroll-margin-top: 72px;
+  padding-top: 28px;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
-  gap: 14px;
-  padding-bottom: 12px;
-  margin-bottom: 20px;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
   border-bottom: 2px solid var(--sand-border);
 }
 
 .section-num {
   font-family: "Fraunces", Georgia, serif;
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 700;
   line-height: 0.9;
   color: var(--terracotta);
@@ -240,26 +211,25 @@ body {
 .section-head h2 {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  font-size: clamp(1.3rem, 4.2vw, 1.65rem);
   color: var(--pine-deep);
 }
 
 .section-head p {
   margin: 3px 0 0;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
-/* ---------- Responsive Food Grid ---------- */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+/* ---------- STRICT ONE-ITEM-PER-LINE SCROLL LIST ---------- */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
   background: var(--parchment-card);
   border: 1px solid var(--sand-border);
   border-radius: var(--radius-md);
@@ -269,51 +239,47 @@ body {
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(19, 37, 31, 0.14);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(19, 37, 31, 0.14);
 }
 
 .card-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #e5d8c5;
 }
 
-/* Unified warm editorial color grading on all food images */
+/* Warm unified color grading across all food photography */
 .card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.06) saturate(1.1) sepia(0.08);
+  filter: contrast(1.06) saturate(1.1) sepia(0.06);
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
 .card:hover .card-media img {
-  transform: scale(1.05);
-  filter: contrast(1.08) saturate(1.16) sepia(0.03);
+  transform: scale(1.03);
+  filter: contrast(1.08) saturate(1.15) sepia(0.02);
 }
 
-/* Subtle warm vignette tint so photos blend with the menu card */
 .card-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(19, 37, 31, 0.28) 0%,
-    transparent 45%
-  );
+  background: linear-gradient(to top, rgba(19, 37, 31, 0.26) 0%, transparent 45%);
   pointer-events: none;
 }
 
 .pill {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
   z-index: 2;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
@@ -321,40 +287,40 @@ body {
   text-transform: uppercase;
   background: var(--pine-deep);
   color: #ffe3b0;
-  border: 1px solid rgba(217, 148, 47, 0.6);
+  border: 1px solid rgba(217, 148, 47, 0.65);
 }
 
 .card-body {
-  padding: 14px 15px 16px;
+  padding: 16px 18px 18px;
 }
 
 .card-title-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 6px;
 }
 
 .card-title-row h3 {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.04rem;
+  font-size: 1.2rem;
   color: var(--pine-deep);
   line-height: 1.25;
 }
 
 .price {
   flex-shrink: 0;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--terracotta);
 }
 
 .card-body p {
   margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.48;
+  font-size: 0.9rem;
+  line-height: 1.52;
   color: var(--muted);
 }
 
@@ -369,20 +335,13 @@ body {
 
 .footer-brand {
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   margin-bottom: 8px;
-}
-
-.footer-brand span {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  color: var(--saffron);
 }
 
 .footer-delivery {
   margin: 0 0 6px;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
 }
 
 .footer-delivery a {
@@ -407,7 +366,7 @@ body {
   font-weight: 600;
   color: var(--parchment);
   text-decoration: none;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   border: 1px solid rgba(246, 239, 228, 0.35);
 }
@@ -416,36 +375,23 @@ body {
   background: rgba(246, 239, 228, 0.14);
 }
 
-/* ---------- Mobile Adjustments ---------- */
-@media (max-width: 640px) {
+/* ---------- Small Mobile Polish ---------- */
+@media (max-width: 480px) {
   body {
-    padding: 12px 10px 28px;
+    padding: 0;
   }
 
-  .hero {
-    padding: 36px 18px 28px;
-  }
-
-  .est-badge {
-    position: static;
-    margin: 0 auto 14px;
-    transform: rotate(-4deg);
-    width: 66px;
-    height: 66px;
+  .menu-shell {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
   }
 
   .menu-content {
-    padding: 12px 16px 32px;
+    padding: 8px 14px 32px;
   }
 
-  .menu-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-}
-
-@media (max-width: 440px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
+  .card-media {
+    aspect-ratio: 4 / 3;
   }
 }
